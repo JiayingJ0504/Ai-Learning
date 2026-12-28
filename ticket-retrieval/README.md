@@ -94,6 +94,29 @@ A [template-specific regex control](control.py) correctly extracted the approved
 
 Field accuracy requires both values to match the target. Grounded accuracy additionally requires the right ticket and the exact approved line. Unparseable outputs fail both. A correct line number on the wrong ticket earns no grounded credit. The verified arm measures performance given the right note. The paired gap describes this pipeline on these examples, with no claim of generalisation. Explicit labels, a closed code list and only two lines make this a small extraction test. It cannot establish readiness for invoicing.
 
+### Does valid JSON imply correct evidence?
+
+[Decoding script](json_probe.py) · [Paired outputs](json_results.csv) · [Longer free run](json_extended.csv) · [Scoring](score_json.py)
+
+For a CPU-only diagnostic with the same Qwen checkpoint, take the first two verified tickets per customer in pilot.csv (24 total). Both decoding modes receive the same new JSON prompt. No retrieval is involved. A prefix tree permits every compact JSON combination of the 18 possible durations, four codes and two line numbers (144 records). It never sees which answer is correct. This constrains both syntax and the domain of values. It cannot establish the effect of syntax alone.
+
+| Mode | Token cap | Typed JSON | Both values correct | Both values and citation correct |
+|---|---:|---:|---:|---:|
+| Free | 24 | 0 | 0 | 0 |
+| Constrained | 24 | 24 | 21 | 9 |
+| Free, strict | 64 | 0 | 0 | 0 |
+| Free, outer fences stripped | 64 | 24 | 23 | 8 |
+
+All counts are out of 24. The 24-token limit truncated verbose free responses. After inspecting those outputs, I increased the free budget to 64 and separately stripped only complete outer Markdown code fences. The type check requires exactly the three named keys and appropriate types. A wrong line number may still pass it. Under constraints, 12 responses with the correct fields cited the wrong line. This exploratory audit tests one pipeline on a small reused subset. It does not estimate the capabilities of larger models.
+
+Run after the billing study:
+
+```bash
+python json_probe.py
+python json_probe.py --extended
+python score_json.py
+```
+
 ### Run the extended study
 
 After running the neural experiment below, from the same directory:
