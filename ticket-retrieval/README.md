@@ -1,5 +1,63 @@
 # Which ticket did the customer mean?
 
+A controlled study of **neural and hybrid retrieval for enterprise service tickets**. How much does a pretrained encoder help when a customer rephrases a problem? What happens when they quote the wrong order?
+
+[Experiment code](neural.py) · [All 88 results](scores.csv) · [Integration tests](check_neural.py) · [Original baseline](benchmark.py)
+
+## When wording changes
+
+Across 3,240 synthetic targets, BGE retrieved the intended ticket first on **51.1%** of paraphrases, compared with **15.1%** for BM25. For an identical vague request sent about every ticket, all three methods scored 1/18 by construction.
+
+| Query without an order ID | BM25 R@1 | MiniLM R@1 | BGE R@1 |
+|---|---:|---:|---:|
+| Original wording | 50.1% | 57.3% | 58.8% |
+| Manual paraphrase | 15.1% | 49.2% | 51.1% |
+| Transposed letters | 17.3% | 27.6% | 30.3% |
+| Quoted email noise | 23.1% | 45.5% | 49.4% |
+| Vague request | 5.6% | 5.6% | 5.6% |
+
+## When the order reference conflicts with the text
+
+| Method | Correct ID R@1 | Stale ID R@1 | Stale ID R@3 |
+|---|---:|---:|---:|
+| BGE alone | 58.8% | 58.8% | 94.4% |
+| ID + BM25 | 88.9% | 0% | 0% |
+| ID + MiniLM | 98.6% | 0% | 0% |
+| ID + BGE | 99.0% | 0% | 0% |
+| Soft + BGE | 99.0% | 3.0% | 34.8% |
+
+For “My parcel is late again” (seed 17, target 178), BGE ranks the right ticket third. The correct order moves it to first. Quoting SO-10004 instead of SO-10002 pushes it to sixth even with soft fusion.
+
+The fixed +0.25 bonus overwhelms many BGE score differences. It recovers some top-three hits relative to strict matching but performs far worse than ignoring stale IDs. A follow-up study could calibrate the bonus per encoder on separate customers and measure how often conflicting cases should go to human review.
+
+## Reproduce the neural experiment
+
+From the cloned repository root, using Python 3.12 in a fresh virtual environment:
+
+```bash
+cd ticket-retrieval
+python -m pip install -r requirements-neural.txt
+export OPENBLAS_NUM_THREADS=1
+python benchmark.py
+python neural.py
+python -m unittest -v test_benchmark check_neural
+```
+
+The first neural run requires Hugging Face access or cached models. For offline use, set MODEL_ROOT to a directory containing all-MiniLM-L6-v2 and bge-small-en-v1.5 subdirectories with the corresponding tokenizer, configuration and safetensors weights. The reported runs used local downloads on CPU. Model revisions are in [neural.py](neural.py). The script writes per-query ranks to neural-ranks.csv and regenerates scores.csv. Two CPU runs produced identical summary files. Floating-point differences across platforms can affect close rankings.
+
+### Design and controls
+
+- Three seeds × 1,080 targets × eight paired conditions = 25,920 query instances per method. Eleven methods share the same 18 candidates per customer. Repeated templates and variants are correlated observations.
+- Four reference conditions keep the text fixed. A valid ID, no ID, a stale ID or two distinct IDs are supplied. Conflicting IDs trigger text-only fallback. Four additional wording tests omit IDs. One manually written paraphrase per issue, deterministic letter swaps, a single vague prompt and a fixed quoted footer make these stress tests narrow.
+- Hugging Face AutoTokenizer and AutoModel run frozen PyTorch inference. [MiniLM](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) uses masked mean pooling. [BGE](https://huggingface.co/BAAI/bge-small-en-v1.5) uses the first token without a query prefix. Both use L2 normalization and exhaustive cosine ranking. Duplicate strings are encoded once. No fine-tuning, generation or live ERP writes.
+- Tests compare all six original methods against the original per-query ranks for the three shared conditions and verify text-only invariance across reference conditions. The neural run omits the original “Re:” marker to avoid revealing whether an ID was present.
+- Exact-ID priority guarantees the top-three outcome because each order has exactly three tickets. The 99.0% figure applies only to correct IDs in this synthetic design. Real-world accuracy remains unknown.
+
+---
+
+## Original experiment · six baselines
+
+
 An offline experiment in linking follow-up emails to service tickets using order references and text. All records are synthetic.
 
 > “My parcel is late again Re: SO-10002”
@@ -65,4 +123,4 @@ Exactly three tickets share an order. Strict priority therefore guarantees Recal
 
 The generator knows the origin even when two emails are indistinguishable to an agent. This can penalize plausible alternatives. Repeated templates, fixed order sizes and a small vocabulary also limit generalization. The three seeds vary the archive composition while reusing the same language. There is no live ERP integration.
 
-For a next experiment, use independently annotated threads, split by customer and time, compare a pretrained sentence encoder, and tune the bonus on validation customers only. Measure incorrect automatic links at a fixed review rate before allowing any ERP write.
+For external validation, use independently annotated threads, split by customer and time, and tune the bonus on validation customers only. Measure incorrect automatic links at a fixed review rate before allowing any ERP write.
