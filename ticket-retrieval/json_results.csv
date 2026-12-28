@@ -1,0 +1,145 @@
+seed,customer,ticket,mode,schema,fields,grounded,raw
+17,0,24,free,0,0,0,"```json
+{
+  ""minutes"": 75,
+  ""code"": ""AX"",
+  ""line"": "
+17,0,145,free,0,0,0,"```json
+{
+  ""minutes"": 95,
+  ""code"": ""CZ"",
+  ""line"":"
+17,1,87,free,0,0,0,"```json
+{
+  ""minutes"": 60,
+  ""code"": ""CZ"",
+  ""line"":"
+17,1,111,free,0,0,0,"```json
+{
+  ""minutes"": 95,
+  ""code"": ""BY"",
+  ""line"": "
+17,0,24,constrained,1,1,1,"{""minutes"":75,""code"":""AX"",""line"":1}"
+17,0,145,constrained,1,1,0,"{""minutes"":95,""code"":""CZ"",""line"":1}"
+17,1,87,constrained,1,1,0,"{""minutes"":60,""code"":""CZ"",""line"":1}"
+17,1,111,constrained,1,1,1,"{""minutes"":95,""code"":""BY"",""line"":2}"
+17,2,51,free,0,0,0,"```json
+{
+  ""minutes"": 30,
+  ""code"": ""DW"",
+  ""line"": "
+17,2,55,free,0,0,0,"```json
+{
+  ""minutes"": 65,
+  ""code"": ""CZ"",
+  ""line"":"
+17,3,68,free,0,0,0,"```json
+{
+  ""minutes"": 90,
+  ""code"": ""DW"",
+  ""line"": "
+17,3,97,free,0,0,0,"```json
+{
+  ""minutes"": 80,
+  ""code"": ""AX"",
+  ""line"": "
+17,2,51,constrained,1,1,1,"{""minutes"":30,""code"":""DW"",""line"":1}"
+17,2,55,constrained,1,1,0,"{""minutes"":65,""code"":""CZ"",""line"":2}"
+17,3,68,constrained,1,1,0,"{""minutes"":90,""code"":""DW"",""line"":2}"
+17,3,97,constrained,1,1,1,"{""minutes"":80,""code"":""AX"",""line"":1}"
+42,0,14,free,0,0,0,"```json
+{
+  ""minutes"": 55,
+  ""code"": ""BY"",
+  ""line"": "
+42,0,200,free,0,0,0,"```json
+{
+  ""minutes"": 10,
+  ""code"": ""CZ"",
+  ""line"":"
+42,1,142,free,0,0,0,"```json
+{
+  ""minutes"": 25,
+  ""code"": ""DW"",
+  ""line"": "
+42,1,201,free,0,0,0,"```json
+{
+  ""minutes"": 50,
+  ""code"": ""DW"",
+  ""line"": "
+42,0,14,constrained,1,0,0,"{""minutes"":95,""code"":""AX"",""line"":1}"
+42,0,200,constrained,1,0,0,"{""minutes"":95,""code"":""BY"",""line"":2}"
+42,1,142,constrained,1,1,1,"{""minutes"":25,""code"":""DW"",""line"":1}"
+42,1,201,constrained,1,1,0,"{""minutes"":50,""code"":""DW"",""line"":1}"
+42,2,9,free,0,0,0,"```json
+{
+  ""minutes"": 55,
+  ""code"": ""AX"",
+  ""line"": "
+42,2,31,free,0,0,0,"```json
+{
+  ""minutes"": 90,
+  ""code"": ""AX"",
+  ""line"": "
+42,3,69,free,0,0,0,"```json
+{
+  ""minutes"": 30,
+  ""code"": ""DW"",
+  ""line"": "
+42,3,74,free,0,0,0,"```json
+{
+  ""minutes"": 60,
+  ""code"": ""DW"",
+  ""line"": "
+42,2,9,constrained,1,1,1,"{""minutes"":55,""code"":""AX"",""line"":1}"
+42,2,31,constrained,1,1,1,"{""minutes"":90,""code"":""AX"",""line"":2}"
+42,3,69,constrained,1,1,0,"{""minutes"":30,""code"":""DW"",""line"":1}"
+42,3,74,constrained,1,1,0,"{""minutes"":60,""code"":""DW"",""line"":2}"
+91,0,74,free,0,0,0,"```json
+{
+  ""minutes"": 70,
+  ""code"": ""CZ"",
+  ""line"":"
+91,0,123,free,0,0,0,"```json
+{
+  ""minutes"": 65,
+  ""code"": ""DW"",
+  ""line"": "
+91,1,107,free,0,0,0,"```json
+{
+  ""minutes"": 40,
+  ""code"": ""DW"",
+  ""line"": "
+91,1,147,free,0,0,0,"```json
+{
+  ""minutes"": 35,
+  ""code"": ""CZ"",
+  ""line"":"
+91,0,74,constrained,1,1,1,"{""minutes"":70,""code"":""CZ"",""line"":1}"
+91,0,123,constrained,1,1,0,"{""minutes"":65,""code"":""DW"",""line"":1}"
+91,1,107,constrained,1,1,0,"{""minutes"":40,""code"":""DW"",""line"":2}"
+91,1,147,constrained,1,1,0,"{""minutes"":35,""code"":""CZ"",""line"":2}"
+91,2,32,free,0,0,0,"```json
+{
+  ""minutes"": 30,
+  ""code"": ""AX"",
+  ""line"": "
+91,2,49,free,0,0,0,"```json
+{
+  ""minutes"": 15,
+  ""code"": ""DW"",
+  ""line"": "
+91,3,31,free,0,0,0,"```json
+{
+  ""minutes"": 30,
+  ""code"": ""AX"",
+  ""line"": "
+91,3,129,free,0,0,0,"```json
+{
+  ""minutes"": 20,
+  ""code"": ""DW"",
+  ""line"": "
+91,2,32,constrained,1,1,0,"{""minutes"":30,""code"":""AX"",""line"":2}"
+91,2,49,constrained,1,1,1,"{""minutes"":15,""code"":""DW"",""line"":2}"
+91,3,31,constrained,1,0,0,"{""minutes"":30,""code"":""AX"",""line"":1}"
+91,3,129,constrained,1,1,0,"{""minutes"":20,""code"":""DW"",""line"":1}"
